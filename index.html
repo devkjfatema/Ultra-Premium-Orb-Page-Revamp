@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Tomō — Your calm companion</title>
+<meta name="description" content="Tomō is a quiet companion app. A breathing orb, soft motion, and presence — designed to feel calm in the hand." />
+<meta property="og:title" content="Tomō — Your calm companion" />
+<meta property="og:description" content="A quiet companion app. Breathing orb, soft motion, presence — designed to feel calm in the hand." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ---------- Tokens ---------- */
+  :root{
+    --background:#f4ede1;          /* cream */
+    --foreground:#322a24;
+    --ink:#241f1a;
+    --muted:#ece4d6;
+    --muted-foreground:#766a5d;
+    --line:rgba(50,42,36,.18);
+
+    --coral-soft:#f3c9b4;
+    --coral:#e57a5b;
+    --coral-deep:#c85a3a;
+
+    --violet-soft:#ddc9df;
+    --violet:#7a4d8a;
+    --violet-deep:#523266;
+
+    --font-serif:"Fraunces","Cormorant Garamond",Georgia,serif;
+    --font-sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;border-color:var(--line);}
+  html,body{margin:0;padding:0;background:var(--background);color:var(--foreground);}
+  body{
+    font-family:var(--font-sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none;}
+  .font-serif{font-family:var(--font-serif);font-feature-settings:"ss01";}
+  .italic{font-style:italic;}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem;}
+  @media(min-width:640px){ .wrap{padding:0 2.5rem;} }
+
+  .relative{position:relative;}
+  .absolute{position:absolute;}
+  .fixed{position:fixed;}
+  .inset-0{inset:0;}
+  .min-h-screen{min-height:100vh;}
+  .overflow-hidden{overflow:hidden;}
+  .text-center{text-align:center;}
+  .pointer-events-none{pointer-events:none;}
+  .z-10{position:relative;z-index:10;}
+
+  .flex{display:flex;}
+  .grid{display:grid;}
+  .items-center{align-items:center;}
+  .items-end{align-items:flex-end;}
+  .justify-center{justify-content:center;}
+  .justify-between{justify-content:space-between;}
+  .flex-wrap{flex-wrap:wrap;}
+  .flex-col{flex-direction:column;}
+  .gap-2{gap:.5rem;} .gap-3{gap:.75rem;} .gap-4{gap:1rem;} .gap-6{gap:1.5rem;} .gap-8{gap:2rem;}
+
+  .text-muted{color:var(--muted-foreground);}
+  .uppercase{text-transform:uppercase;}
+  .tracking-wide{letter-spacing:.32em;}
+  .text-xs{font-size:.75rem;} .text-sm{font-size:.875rem;} .text-base{font-size:1rem;}
+  .text-lg{font-size:1.125rem;} .text-2xl{font-size:1.5rem;} .text-4xl{font-size:2.25rem;}
+  .text-5xl{font-size:2.75rem;} .text-6xl{font-size:3.25rem;} .text-7xl{font-size:4rem;}
+  .leading-tight{line-height:1.1;} .leading-hero{line-height:.95;}
+
+  /* ---------- Header ---------- */
+  header.nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;max-width:72rem;margin:0 auto;}
+  @media(min-width:640px){ header.nav{padding:1.5rem 2.5rem;} }
+  .logo{display:flex;align-items:center;gap:.625rem;}
+  .logo-mark{position:relative;display:grid;place-items:center;width:2rem;height:2rem;}
+  .logo-mark span{position:absolute;border-radius:9999px;}
+  .logo-mark .l1{inset:0;background:rgba(243,201,180,.7);}
+  .logo-mark .l2{inset:.375rem;background:var(--coral);}
+  .logo-mark .l3{inset:.625rem;background:#f2dccb;}
+  .nav-links{display:none;gap:2rem;font-size:.875rem;color:var(--muted-foreground);}
+  .nav-links a{transition:color .2s;} .nav-links a:hover{color:var(--foreground);}
+  @media(min-width:640px){ .nav-links{display:flex;} }
+  .nav-cta{
+    border:1px solid var(--line);border-radius:9999px;
+    padding:.5rem 1rem;font-size:.875rem;
+    transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--foreground);color:var(--background);}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;}
+  .hero-inner{
+    max-width:72rem;margin:0 auto;padding:2.5rem 1.5rem 6rem;
+    display:grid;place-items:center;position:relative;
+  }
+  @media(min-width:640px){ .hero-inner{padding:4rem 2.5rem 8rem;} }
+  .eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.32em;color:var(--muted-foreground);}
+  h1.hero-title{
+    font-family:var(--font-serif);font-weight:500;
+    font-size:clamp(2.75rem, 9vw, 7.5rem);
+    line-height:.95;letter-spacing:-.02em;
+    text-align:center;margin:1.5rem 0 0;
+  }
+  .hero-sub{
+    margin-top:1.5rem;max-width:28rem;text-align:center;
+    color:var(--muted-foreground);font-size:1rem;
+  }
+  @media(min-width:640px){ .hero-sub{font-size:1.125rem;} }
+  .hero-orb{margin-top:3.5rem;}
+  @media(min-width:640px){ .hero-orb{margin-top:5rem;} }
+
+  .arc-tr{position:absolute;right:1.5rem;top:7rem;width:6rem;height:6rem;opacity:.6;display:none;}
+  .leaf-bl{position:absolute;left:1rem;bottom:2.5rem;width:10rem;height:10rem;opacity:.5;display:none;}
+  @media(min-width:640px){ .arc-tr,.leaf-bl{display:block;} }
+
+  .wave-bottom{position:absolute;left:0;right:0;bottom:0;height:12rem;opacity:.7;pointer-events:none;}
+
+  /* ---------- Sections ---------- */
+  section.section{position:relative;border-top:1px solid var(--line);}
+  .section-inner{max-width:72rem;margin:0 auto;padding:5rem 1.5rem;}
+  @media(min-width:640px){ .section-inner{padding:7rem 2.5rem;} }
+
+  .section-eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.32em;color:var(--muted-foreground);}
+  h2.section-title{
+    font-family:var(--font-serif);font-weight:500;
+    font-size:clamp(2rem, 5vw, 3rem);line-height:1.1;letter-spacing:-.01em;
+    margin:1.25rem 0 0;
+  }
+  .section-copy{margin-top:1.5rem;max-width:32rem;color:var(--muted-foreground);}
+
+  /* Presence */
+  .presence-grid{display:grid;gap:4rem;align-items:center;}
+  @media(min-width:768px){ .presence-grid{grid-template-columns:1fr 1fr;} }
+  .stat-grid{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;font-size:.875rem;}
+  .stat-num{font-family:var(--font-serif);font-size:1.5rem;}
+  .stat-label{margin-top:.25rem;color:var(--muted-foreground);}
+  .order-1{order:1;} .order-2{order:2;}
+  @media(min-width:768px){ .md-order-1{order:1;} .md-order-2{order:2;} }
+
+  /* Rituals */
+  .rituals-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+  .arc-side{display:none;width:5rem;height:5rem;opacity:.7;flex-shrink:0;}
+  @media(min-width:640px){ .arc-side{display:block;} }
+  .ritual-cards{margin-top:4rem;display:grid;gap:1.5rem;}
+  @media(min-width:768px){ .ritual-cards{grid-template-columns:repeat(3,1fr);} }
+  .ritual-card{
+    position:relative;overflow:hidden;border:1px solid var(--line);
+    border-radius:1rem;background:rgba(236,228,214,.4);
+    padding:2rem;backdrop-filter:blur(4px);
+    transition:transform .3s, border-color .3s;
+  }
+  .ritual-card:hover{transform:translateY(-4px);border-color:rgba(50,42,36,.32);}
+  .ritual-orb-wrap{display:grid;place-items:center;padding:1.5rem 0;}
+  .ritual-title{margin:1rem 0 0;font-family:var(--font-serif);font-size:1.5rem;}
+  .ritual-copy{margin:.5rem 0 0;font-size:.875rem;color:var(--muted-foreground);}
+  .ritual-num{position:absolute;right:1.5rem;top:1.5rem;font-size:.75rem;color:rgba(118,106,93,.7);}
+
+  /* Craft */
+  .craft-grid{display:grid;gap:3rem;align-items:flex-end;}
+  @media(min-width:768px){ .craft-grid{grid-template-columns:1fr auto;} }
+  .leaf-side{width:10rem;height:10rem;opacity:.6;justify-self:center;}
+  .wave-band{
+    position:relative;margin-top:4rem;height:16rem;overflow:hidden;
+    border:1px solid var(--line);border-radius:1.5rem;background:rgba(236,228,214,.3);
+  }
+  .wave-band .fade{position:absolute;inset:0;
+    background:linear-gradient(to right, var(--background), transparent, var(--background));}
+  .bars{position:absolute;inset:auto 0 1.5rem 0;display:flex;align-items:flex-end;justify-content:center;gap:.375rem;}
+  .bar{width:.25rem;border-radius:9999px;background:rgba(200,90,58,.7);}
+
+  /* Download */
+  .download-inner{
+    max-width:56rem;margin:0 auto;padding:8rem 1.5rem;
+    display:grid;place-items:center;text-align:center;position:relative;
+  }
+  @media(min-width:640px){ .download-inner{padding:8rem 2.5rem;} }
+  .download-orb{position:absolute;inset:0;display:grid;place-items:center;opacity:.5;}
+  .download-content{position:relative;}
+  h2.download-title{
+    font-family:var(--font-serif);font-weight:500;
+    font-size:clamp(2.25rem, 6vw, 3.75rem);line-height:1.1;letter-spacing:-.01em;margin:0;
+  }
+  .btn{
+    display:inline-block;border-radius:9999px;padding:.75rem 1.75rem;
+    font-size:.875rem;font-weight:500;transition:transform .2s,background .2s;
+  }
+  .btn-solid{background:var(--foreground);color:var(--background);}
+  .btn-solid:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);}
+  .btn-ghost:hover{background:rgba(50,42,36,.05);}
+  .cta-row{margin-top:2.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);}
+  .footer-inner{
+    max-width:72rem;margin:0 auto;padding:2.5rem 1.5rem;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    gap:1rem;font-size:.875rem;color:var(--muted-foreground);
+  }
+  @media(min-width:640px){
+    .footer-inner{flex-direction:row;padding:2.5rem 2.5rem;}
+  }
+  .footer-logo-mark{position:relative;display:grid;place-items:center;width:1.25rem;height:1.25rem;}
+  .footer-logo-mark span{position:absolute;border-radius:9999px;}
+  .footer-logo-mark .l1{inset:0;background:rgba(243,201,180,.7);}
+  .footer-logo-mark .l2{inset:3px;background:var(--coral);}
+
+  /* Grain */
+  .grain{
+    background-image:radial-gradient(rgba(36,31,26,.035) 1px, transparent 1px);
+    background-size:3px 3px;
+  }
+
+  /* ---------- Orb component ---------- */
+  .orb{position:relative;display:inline-block;max-width:100%;}
+  .orb svg{display:block;width:100%;height:100%;}
+  .orb-rings{position:absolute;inset:0;display:grid;place-items:center;}
+  .ring{
+    position:absolute;inset:0;border-radius:9999px;
+    animation:ring-pulse 4.5s cubic-bezier(.2,.7,.2,1) infinite;
+  }
+  .orbit-svg{position:absolute;inset:0;width:100%;height:100%;}
+
+  /* ---------- Animations ---------- */
+  @keyframes breathe{
+    0%,100%{transform:scale(1);opacity:1;}
+    50%{transform:scale(1.04);opacity:.96;}
+  }
+  @keyframes breathe-soft{
+    0%,100%{transform:scaleY(1);opacity:.7;}
+    50%{transform:scaleY(1.08);opacity:.95;}
+  }
+  @keyframes drift{
+    0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
+    50%{transform:translate3d(0,-8px,0) rotate(.5deg);}
+  }
+  @keyframes shimmer-hue{
+    0%,100%{filter:hue-rotate(0deg);}
+    50%{filter:hue-rotate(-8deg);}
+  }
+  @keyframes ring-pulse{
+    0%{transform:scale(.6);opacity:.55;}
+    100%{transform:scale(1.6);opacity:0;}
+  }
+  @keyframes wave-flow{
+    0%{stroke-dashoffset:0;} 100%{stroke-dashoffset:-800;}
+  }
+  @keyframes wave-flow-rev{
+    0%{stroke-dashoffset:0;} 100%{stroke-dashoffset:800;}
+  }
+  @keyframes fade-up{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes orbit{ from{transform:rotate(0);} to{transform:rotate(360deg);} }
+
+  .animate-breathe{animation:breathe 7s ease-in-out infinite;transform-origin:center;}
+  .animate-breathe-soft{animation:breathe-soft 9s ease-in-out infinite;transform-origin:bottom;}
+  .animate-drift{animation:drift 12s ease-in-out infinite;}
+  .animate-shimmer-hue{animation:shimmer-hue 14s ease-in-out infinite;}
+  .animate-fade-up{animation:fade-up 1s cubic-bezier(.2,.7,.2,1) both;}
+  .animate-orbit-slow{animation:orbit 80s linear infinite;transform-origin:center;}
+  .animate-orbit-rev{animation:orbit 110s linear infinite reverse;transform-origin:center;}
+  .wave-path{stroke-dasharray:6 10;animation:wave-flow 18s linear infinite;}
+  .wave-path-rev{stroke-dasharray:4 14;animation:wave-flow-rev 24s linear infinite;}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+
+  /* Mobile orb sizing */
+  .orb-hero{width:460px;height:460px;}
+  .orb-md{width:380px;height:380px;}
+  .orb-sm{width:180px;height:180px;}
+  .orb-xl{width:420px;height:420px;}
+  @media(max-width:640px){
+    .orb-hero{width:300px;height:300px;}
+    .orb-md{width:280px;height:280px;}
+    .orb-xl{width:300px;height:300px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG defs / symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="orb-grad-coral" cx="42%" cy="40%" r="62%">
+      <stop offset="0%"  stop-color="#fadccb"/>
+      <stop offset="45%" stop-color="#e57a5b"/>
+      <stop offset="100%" stop-color="#b14a2c"/>
+    </radialGradient>
+    <radialGradient id="orb-halo-coral" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(244,193,166,.55)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <radialGradient id="orb-grad-violet" cx="42%" cy="40%" r="62%">
+      <stop offset="0%"  stop-color="#d6b6dd"/>
+      <stop offset="45%" stop-color="#7a4d8a"/>
+      <stop offset="100%" stop-color="#4a2d5e"/>
+    </radialGradient>
+    <radialGradient id="orb-halo-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(214,182,221,.55)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+
+    <symbol id="sym-orb-coral" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="190" fill="url(#orb-halo-coral)"/>
+      <circle cx="200" cy="200" r="150" fill="rgba(244,210,190,.45)"/>
+      <circle cx="200" cy="200" r="110" fill="url(#orb-grad-coral)"/>
+      <circle cx="178" cy="178" r="42"  fill="rgba(255,255,255,.22)"/>
+      <circle cx="200" cy="200" r="58"  fill="rgba(250,222,205,.55)"/>
+    </symbol>
+    <symbol id="sym-orb-violet" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="190" fill="url(#orb-halo-violet)"/>
+      <circle cx="200" cy="200" r="150" fill="rgba(221,201,223,.45)"/>
+      <circle cx="200" cy="200" r="110" fill="url(#orb-grad-violet)"/>
+      <circle cx="178" cy="178" r="42"  fill="rgba(255,255,255,.22)"/>
+      <circle cx="200" cy="200" r="58"  fill="rgba(221,201,223,.55)"/>
+    </symbol>
+
+    <symbol id="sym-leaf" viewBox="0 0 200 200">
+      <g stroke="#241f1a" stroke-opacity=".35" stroke-width=".8" fill="none">
+        <path d="M100 10 C 60 80 60 130 100 190 C 140 130 140 80 100 10 Z"/>
+        <path d="M100 10 L 100 190"/>
+        <path d="M100 30 Q 70 50 100 70"/>
+        <path d="M100 46 Q 68.5 64 100 82"/>
+        <path d="M100 62 Q 67 78 100 94"/>
+        <path d="M100 78 Q 65.5 92 100 106"/>
+        <path d="M100 94 Q 64 106 100 118"/>
+        <path d="M100 110 Q 62.5 120 100 130"/>
+        <path d="M100 126 Q 61 134 100 142"/>
+        <path d="M100 142 Q 59.5 148 100 154"/>
+        <path d="M100 158 Q 58 162 100 166"/>
+        <path d="M100 174 Q 56.5 176 100 178"/>
+        <path d="M100 30 Q 130 50 100 70"/>
+        <path d="M100 46 Q 131.5 64 100 82"/>
+        <path d="M100 62 Q 133 78 100 94"/>
+        <path d="M100 78 Q 134.5 92 100 106"/>
+        <path d="M100 94 Q 136 106 100 118"/>
+        <path d="M100 110 Q 137.5 120 100 130"/>
+        <path d="M100 126 Q 139 134 100 142"/>
+        <path d="M100 142 Q 140.5 148 100 154"/>
+        <path d="M100 158 Q 142 162 100 166"/>
+        <path d="M100 174 Q 143.5 176 100 178"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-arc" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" stroke="#241f1a" stroke-opacity=".5" stroke-width=".8" fill="none"/>
+      <circle cx="60" cy="60" r="36" stroke="#c85a3a" stroke-opacity=".6" stroke-width=".8" fill="none"/>
+      <circle cx="60" cy="60" r="3"  fill="#c85a3a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="min-h-screen overflow-hidden" style="position:relative;">
+  <div class="fixed inset-0 grain pointer-events-none" style="opacity:.6;z-index:0;" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav z-10">
+    <div class="logo">
+      <span class="logo-mark"><span class="l1"></span><span class="l2"></span><span class="l3"></span></span>
+      <span class="font-serif" style="font-size:1.25rem;letter-spacing:-.01em;">Tomō</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#presence">Presence</a>
+      <a href="#rituals">Rituals</a>
+      <a href="#craft">Craft</a>
+    </nav>
+    <a href="#download" class="nav-cta">Download</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow animate-fade-up">A quiet companion</p>
+      <h1 class="hero-title animate-fade-up" style="animation-delay:120ms">
+        Hi, I&rsquo;m <span class="italic">Tomō</span>.
+      </h1>
+      <p class="hero-sub animate-fade-up" style="animation-delay:240ms">
+        A breathing presence. Tap, listen, return to yourself.
+      </p>
+
+      <div class="hero-orb animate-fade-up" style="animation-delay:360ms">
+        <div class="animate-drift">
+          <!-- Orb coral, hero size -->
+          <div class="orb orb-hero animate-shimmer-hue" aria-label="Tomō orb">
+            <div class="orb-rings">
+              <span class="ring" style="background:radial-gradient(circle,var(--coral) 0%,transparent 60%);opacity:.18;animation-delay:0s"></span>
+              <span class="ring" style="background:radial-gradient(circle,var(--coral) 0%,transparent 60%);opacity:.18;animation-delay:1.4s"></span>
+              <span class="ring" style="background:radial-gradient(circle,var(--coral) 0%,transparent 60%);opacity:.18;animation-delay:2.8s"></span>
+            </div>
+            <svg class="orbit-svg animate-orbit-slow" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="196" fill="none" stroke="#241f1a" stroke-opacity=".08" stroke-dasharray="1 6"/>
+            </svg>
+            <svg class="orbit-svg animate-orbit-rev" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="172" fill="none" stroke="#241f1a" stroke-opacity=".06" stroke-dasharray="1 9"/>
+            </svg>
+            <svg class="animate-breathe" viewBox="0 0 400 400" aria-hidden="true">
+              <use href="#sym-orb-coral"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <svg class="arc-tr" aria-hidden="true"><use href="#sym-arc"/></svg>
+      <svg class="leaf-bl" aria-hidden="true"><use href="#sym-leaf"/></svg>
+    </div>
+
+    <!-- Wave field -->
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+        <g opacity=".55" stroke="#c85a3a" stroke-width="1" fill="none">
+          <path d="M0 120 C 240 60 480 190 720 120 S 1200 60 1440 130" opacity=".18"/>
+          <path d="M0 122 C 240 64 480 186 720 145 S 1200 64 1440 128" opacity=".24"/>
+          <path d="M0 124 C 240 68 480 182 720 147 S 1200 68 1440 126" opacity=".30"/>
+          <path d="M0 126 C 240 72 480 178 720 124 S 1200 72 1440 124" opacity=".36"/>
+          <path d="M0 128 C 240 76 480 174 720 102 S 1200 76 1440 122" opacity=".42"/>
+          <path d="M0 130 C 240 80 480 170 720 92 S 1200 80 1440 120" opacity=".48"/>
+          <path d="M0 132 C 240 84 480 166 720 96 S 1200 84 1440 118" opacity=".18"/>
+          <path d="M0 134 C 240 88 480 162 720 125 S 1200 88 1440 116" opacity=".24"/>
+        </g>
+        <g opacity=".4" stroke="#e57a5b" stroke-width=".6" fill="none">
+          <path class="wave-path"     d="M-40 150 Q 360 60 720 140 T 1480 100" opacity=".22"/>
+          <path class="wave-path-rev" d="M-40 152 Q 360 63 720 137 T 1480 101" opacity=".30"/>
+          <path class="wave-path"     d="M-40 154 Q 360 66 720 134 T 1480 102" opacity=".38"/>
+          <path class="wave-path-rev" d="M-40 156 Q 360 69 720 131 T 1480 103" opacity=".46"/>
+          <path class="wave-path"     d="M-40 158 Q 360 72 720 128 T 1480 104" opacity=".22"/>
+          <path class="wave-path-rev" d="M-40 160 Q 360 75 720 125 T 1480 105" opacity=".30"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PRESENCE -->
+  <section id="presence" class="section">
+    <div class="section-inner presence-grid">
+      <div class="md-order-1" style="order:2;">
+        <span class="section-eyebrow">01 · Presence</span>
+        <h2 class="section-title">A second breath,<br/>always within reach.</h2>
+        <p class="section-copy">
+          Tomō doesn&rsquo;t demand attention. It waits, glowing softly, ready to slow a moment
+          when the world moves too fast. Two moods, one quiet ritual.
+        </p>
+        <div class="stat-grid">
+          <div>
+            <div class="stat-num">04</div>
+            <div class="stat-label">Breath cycles per minute</div>
+          </div>
+          <div>
+            <div class="stat-num">∞</div>
+            <div class="stat-label">No streaks. No notifications.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md-order-2" style="order:1;display:grid;place-items:center;">
+        <div class="orb orb-md animate-shimmer-hue">
+          <div class="orb-rings">
+            <span class="ring" style="background:radial-gradient(circle,var(--violet) 0%,transparent 60%);opacity:.18;animation-delay:0s"></span>
+            <span class="ring" style="background:radial-gradient(circle,var(--violet) 0%,transparent 60%);opacity:.18;animation-delay:1.4s"></span>
+            <span class="ring" style="background:radial-gradient(circle,var(--violet) 0%,transparent 60%);opacity:.18;animation-delay:2.8s"></span>
+          </div>
+          <svg class="orbit-svg animate-orbit-slow" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="196" fill="none" stroke="#241f1a" stroke-opacity=".08" stroke-dasharray="1 6"/>
+          </svg>
+          <svg class="animate-breathe" viewBox="0 0 400 400" aria-hidden="true"><use href="#sym-orb-violet"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUALS -->
+  <section id="rituals" class="section">
+    <div class="section-inner">
+      <div class="rituals-head">
+        <div>
+          <span class="section-eyebrow">02 · Rituals</span>
+          <h2 class="section-title">Small ceremonies,<br/>woven into the day.</h2>
+        </div>
+        <svg class="arc-side" aria-hidden="true"><use href="#sym-arc"/></svg>
+      </div>
+
+      <div class="ritual-cards">
+        <!-- Morning -->
+        <article class="ritual-card">
+          <div class="ritual-orb-wrap">
+            <div class="orb orb-sm animate-shimmer-hue">
+              <svg class="animate-breathe" viewBox="0 0 400 400" aria-hidden="true"><use href="#sym-orb-coral"/></svg>
+            </div>
+          </div>
+          <h3 class="ritual-title">Morning</h3>
+          <p class="ritual-copy">A soft amber glow to greet the first breath of the day.</p>
+          <span class="ritual-num">01</span>
+        </article>
+        <!-- Pause -->
+        <article class="ritual-card">
+          <div class="ritual-orb-wrap">
+            <div class="orb orb-sm animate-shimmer-hue">
+              <svg class="animate-breathe" viewBox="0 0 400 400" aria-hidden="true"><use href="#sym-orb-violet"/></svg>
+            </div>
+          </div>
+          <h3 class="ritual-title">Pause</h3>
+          <p class="ritual-copy">Tap to enter a sixty-second cocoon between meetings.</p>
+          <span class="ritual-num">02</span>
+        </article>
+        <!-- Evening -->
+        <article class="ritual-card">
+          <div class="ritual-orb-wrap">
+            <div class="orb orb-sm animate-shimmer-hue">
+              <svg class="animate-breathe" viewBox="0 0 400 400" aria-hidden="true"><use href="#sym-orb-coral"/></svg>
+            </div>
+          </div>
+          <h3 class="ritual-title">Evening</h3>
+          <p class="ritual-copy">Watch the orb dim with you. Set down the day.</p>
+          <span class="ritual-num">03</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section id="craft" class="section">
+    <div class="section-inner">
+      <div class="craft-grid">
+        <div>
+          <span class="section-eyebrow">03 · Craft</span>
+          <h2 class="section-title">Hand-tuned motion.<br/>Whisper-light on the device.</h2>
+          <p class="section-copy">
+            Every gradient is calibrated by hand. Every breath, eased with care. The orb runs at
+            60 frames per second on a battery that won&rsquo;t notice.
+          </p>
+        </div>
+        <svg class="leaf-side" aria-hidden="true"><use href="#sym-leaf"/></svg>
+      </div>
+
+      <div class="wave-band">
+        <svg viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g opacity=".55" stroke="#c85a3a" stroke-width="1" fill="none">
+            <path d="M0 120 C 240 60 480 190 720 120 S 1200 60 1440 130" opacity=".24"/>
+            <path d="M0 124 C 240 68 480 182 720 147 S 1200 68 1440 126" opacity=".36"/>
+            <path d="M0 128 C 240 76 480 174 720 102 S 1200 76 1440 122" opacity=".48"/>
+          </g>
+          <g opacity=".4" stroke="#e57a5b" stroke-width=".6" fill="none">
+            <path class="wave-path"     d="M-40 150 Q 360 60 720 140 T 1480 100" opacity=".30"/>
+            <path class="wave-path-rev" d="M-40 156 Q 360 69 720 131 T 1480 103" opacity=".46"/>
+          </g>
+        </svg>
+        <div class="fade"></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="section">
+    <div class="download-inner">
+      <div class="download-orb">
+        <div class="orb orb-xl animate-shimmer-hue">
+          <div class="orb-rings">
+            <span class="ring" style="background:radial-gradient(circle,var(--coral) 0%,transparent 60%);opacity:.18;animation-delay:0s"></span>
+            <span class="ring" style="background:radial-gradient(circle,var(--coral) 0%,transparent 60%);opacity:.18;animation-delay:1.4s"></span>
+            <span class="ring" style="background:radial-gradient(circle,var(--coral) 0%,transparent 60%);opacity:.18;animation-delay:2.8s"></span>
+          </div>
+          <svg class="animate-breathe" viewBox="0 0 400 400" aria-hidden="true"><use href="#sym-orb-coral"/></svg>
+        </div>
+      </div>
+      <div class="download-content">
+        <h2 class="download-title">Bring Tomō<br/>into your pocket.</h2>
+        <p class="section-copy" style="margin-left:auto;margin-right:auto;text-align:center;">
+          Free, quiet, and yours. Available for iPhone.
+        </p>
+        <div class="cta-row">
+          <a href="#" class="btn btn-solid">Download for iPhone</a>
+          <a href="#" class="btn btn-ghost">Join the quiet list</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">
+        <span class="footer-logo-mark"><span class="l1"></span><span class="l2"></span></span>
+        <span class="font-serif" style="font-size:1rem;color:var(--foreground);">Tomō</span>
+      </div>
+      <p>© <span id="yr"></span> Tomō. Made slowly.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Render bars for the craft waveform
+  (function(){
+    var bars = document.getElementById('bars');
+    var frag = document.createDocumentFragment();
+    for(var i=0;i<56;i++){
+      var s = document.createElement('span');
+      s.className = 'bar animate-breathe-soft';
+      var h = 18 + Math.abs(Math.sin(i*0.45))*70 + (i%5)*4;
+      s.style.height = h + 'px';
+      s.style.animationDelay = ((i%12)*0.12) + 's';
+      s.style.animationDuration = (4 + (i%5)) + 's';
+      frag.appendChild(s);
+    }
+    bars.appendChild(frag);
+  })();
+</script>
+</body>
+</html>
